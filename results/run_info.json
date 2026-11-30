@@ -1,0 +1,14 @@
+{
+  "systems": [
+    "trunc",
+    "cached",
+    "overlap",
+    "fusion",
+    "cached_mn",
+    "docid"
+  ],
+  "smoke": false,
+  "stage": "gradcheck",
+  "gpu": "NVIDIA RTX A5000",
+  "wall_seconds": 5.9
+}

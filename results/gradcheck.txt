@@ -1,0 +1,55 @@
+GRADIENT EQUIVALENCE: PASSED
+24 tests passed, 0 failed. Exit code 0.
+Recorded 2026-11-29 08:42:47 by scripts via run.py --stage gradcheck.
+The claim under test: cached gradients equal a naive full forward/backward of the same
+chunked-encoder model, in fp32, with dropout active, under overlapping chunks, the
+cross-chunk fusion layer and document-id embeddings.
+==============================================================================
+============================= test session starts ==============================
+platform linux -- Python 3.10.22, pytest-9.2.0, pluggy-1.7.0 -- /home/iiti/khushi_phd/.venv_research/bin/python
+rootdir: /home/iiti/khushi_phd/cached-longdoc-summarization
+configfile: pytest.ini
+plugins: anyio-4.13.0
+collecting ... collected 24 items
+
+tests/test_gradient_equivalence.py::test_plan_tiles_the_sequence_exactly[1] PASSED [  4%]
+tests/test_gradient_equivalence.py::test_plan_tiles_the_sequence_exactly[5] PASSED [  8%]
+tests/test_gradient_equivalence.py::test_plan_tiles_the_sequence_exactly[13] PASSED [ 12%]
+tests/test_gradient_equivalence.py::test_plan_tiles_the_sequence_exactly[14] PASSED [ 16%]
+tests/test_gradient_equivalence.py::test_plan_tiles_the_sequence_exactly[15] PASSED [ 20%]
+tests/test_gradient_equivalence.py::test_plan_tiles_the_sequence_exactly[42] PASSED [ 25%]
+tests/test_gradient_equivalence.py::test_plan_tiles_the_sequence_exactly[46] PASSED [ 29%]
+tests/test_gradient_equivalence.py::test_plan_tiles_with_overlap[14] PASSED [ 33%]
+tests/test_gradient_equivalence.py::test_plan_tiles_with_overlap[13] PASSED [ 37%]
+tests/test_gradient_equivalence.py::test_plan_tiles_with_overlap[7] PASSED [ 41%]
+tests/test_gradient_equivalence.py::test_plan_tiles_with_overlap[1] PASSED [ 45%]
+tests/test_gradient_equivalence.py::test_plan_rejects_bad_stride PASSED  [ 50%]
+tests/test_gradient_equivalence.py::test_cached_gradient_equals_naive_eval_mode[14] PASSED [ 54%]
+tests/test_gradient_equivalence.py::test_cached_gradient_equals_naive_eval_mode[28] PASSED [ 58%]
+tests/test_gradient_equivalence.py::test_cached_gradient_equals_naive_eval_mode[47] PASSED [ 62%]
+tests/test_gradient_equivalence.py::test_cached_gradient_equals_naive_with_dropout_in_training_mode PASSED [ 66%]
+tests/test_gradient_equivalence.py::test_dropout_rng_restore_is_what_makes_it_exact PASSED [ 70%]
+tests/test_gradient_equivalence.py::test_shared_embedding_receives_both_contributions PASSED [ 75%]
+tests/test_gradient_equivalence.py::test_cached_gradient_matches_with_overlapping_chunks[14] PASSED [ 79%]
+tests/test_gradient_equivalence.py::test_cached_gradient_matches_with_overlapping_chunks[7] PASSED [ 83%]
+tests/test_gradient_equivalence.py::test_cached_gradient_matches_with_cross_chunk_fusion PASSED [ 87%]
+tests/test_gradient_equivalence.py::test_cached_gradient_matches_with_doc_embeddings PASSED [ 91%]
+tests/test_gradient_equivalence.py::test_fusion_is_a_no_op_at_initialisation PASSED [ 95%]
+tests/test_gradient_equivalence.py::test_loss_scale_scales_the_gradient PASSED [100%]
+
+=============================== warnings summary ===============================
+../.venv/lib/python3.10/site-packages/anyio/pytest_plugin.py:14
+  /home/iiti/khushi_phd/.venv/lib/python3.10/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+tests/test_gradient_equivalence.py::test_cached_gradient_matches_with_cross_chunk_fusion
+tests/test_gradient_equivalence.py::test_fusion_is_a_no_op_at_initialisation
+  /home/iiti/khushi_phd/cached-longdoc-summarization/src/cached/model.py:202: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+    self.encoder = nn.TransformerEncoder(layer, num_layers=n_layers)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 24 passed, 3 warnings in 4.53s ========================
+

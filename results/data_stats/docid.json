@@ -1,0 +1,9 @@
+{
+  "n_examples": 1999,
+  "input_tokens_mean": 2281.8,
+  "input_tokens_median": 1797,
+  "input_tokens_p95": 6238,
+  "input_tokens_max": 8192,
+  "frac_longer_than_1024": 0.7704,
+  "summary_tokens_mean": 276.8
+}

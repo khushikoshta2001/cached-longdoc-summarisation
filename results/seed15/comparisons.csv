@@ -1,0 +1,13 @@
+A,B,metric,diff,lo,hi,p,n,p_holm,significant_after_holm
+cached,trunc,rouge1,5.404,3.583,7.248,0.0,200,0.0,True
+cached,trunc,rouge2,5.261,4.448,6.079,0.0,200,0.0,True
+cached,trunc,rougeLsum,5.119,3.394,6.886,0.0,200,0.0,True
+overlap,cached,rouge1,3.1,1.37,4.797,0.001,200,0.006,True
+overlap,cached,rouge2,0.907,0.196,1.609,0.0134,200,0.0536,False
+overlap,cached,rougeLsum,2.491,0.845,4.083,0.0046,200,0.023,True
+fusion,cached,rouge1,4.261,2.502,6.009,0.0,200,0.0,True
+fusion,cached,rouge2,1.54,0.819,2.238,0.0,200,0.0,True
+fusion,cached,rougeLsum,4.307,2.62,5.956,0.0,200,0.0,True
+docid,cached_mn,rouge1,0.905,-0.016,1.799,0.0558,200,0.1674,False
+docid,cached_mn,rouge2,-0.038,-0.899,0.782,0.94,200,0.94,False
+docid,cached_mn,rougeLsum,0.81,-0.067,1.663,0.0698,200,0.1674,False

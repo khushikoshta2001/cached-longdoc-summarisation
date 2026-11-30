@@ -1,0 +1,2 @@
+n_documents,n_seeds,mean_chunks_fixed,mean_chunks_aligned,encoder_calls_ratio,mean_tokens_per_chunk_fixed,mean_tokens_per_chunk_aligned,mean_half_empty_share_aligned,share_docs_with_extra_chunks,spearman_extra_chunks_vs_delta_rouge1,spearman_p,delta_rouge1_docs_with_extra_chunks,delta_rouge1_docs_without_extra_chunks,n_docs_with_extra_chunks,n_docs_without_extra_chunks
+200,3,2.5,3.72,1.49,758.5,507.3,0.529,0.835,0.054,0.4492,-0.47,0.09,167,33

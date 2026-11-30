@@ -1,0 +1,2 @@
+longest_length_both_fit,cached_peak_mib_at_that_length,naive_peak_mib_at_that_length,memory_reduction_factor,time_cost_factor,memory_reduction_factor_at_8192,time_cost_factor_at_8192,cached_longest_measured_tokens,cached_peak_mib_at_longest
+65536,3898.9,24296.6,6.23,1.24,2.48,1.26,65536,3898.9

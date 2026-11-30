@@ -1,0 +1,66 @@
+seed: 13
+cache_dir: cache
+
+# Systems to run, in order. See src/cached/train.py for what each one is.
+systems: [trunc, cached, overlap, fusion, cached_mn, docid]
+
+data:
+  main:                        # the quality benchmark (single long documents)
+    name: govreport
+    n_train: 2000              # subset size; the exact value is recorded in results/*/data_stats.json
+    n_test: 200
+  multinews:                   # upgrade U3 (multi-document news)
+    name: multinews
+    n_train: 2000
+    n_test: 200
+
+train:
+  model_name: facebook/bart-base
+  window: 1024                 # BART's position limit, including BOS and EOS
+  stride: 768                  # used only by the `overlap` system (U1): 768 < 1022 means 254 tokens overlap
+  fusion_layers: 1             # U2
+  fusion_heads: 8
+  max_doc_ids: 16              # U3
+  lr: 1.0e-5                   # the paper's value
+  betas: [0.9, 0.99]           # the paper's value
+  weight_decay: 0.0
+  warmup_steps: 100            # scaled down from the paper's 1024 because we train for far fewer steps
+  grad_accum: 2                # the paper's effective batch size of 2
+  max_steps: 1500
+  max_grad_norm: 1.0
+  seed: 13
+  max_input_tokens: 8192       # cap applied identically to every system, to bound one step on a shared GPU
+  device: cuda
+
+memory:
+  lengths: [1024, 2048, 4096, 8192, 16384, 32768, 65536]
+  summary_tokens: 512
+  repeats: 3
+
+eval:
+  num_beams: 4
+  max_new_tokens: 512
+  bootstrap: 10000
+  # Planned comparisons, fixed before the runs. Each upgrade is compared against the CachED baseline.
+  comparisons:
+    - [cached, trunc]          # does non-truncating training beat truncation at 1024?
+    - [overlap, cached]        # U1
+    - [fusion, cached]         # U2
+    - [docid, cached_mn]        # both on Multi-News: article-aligned chunks vs fixed windows
+
+# A smoke test must exercise every code path in seconds on a CPU, so it uses a tiny randomly-initialised
+# model rather than BART-base.
+smoke:
+  train:
+    model_name: sshleifer/bart-tiny-random
+    window: 128
+    stride: 96
+    max_steps: 2
+    warmup_steps: 1
+    max_input_tokens: 512
+    fusion_heads: 2
+    device: cpu
+  memory:
+    lengths: [128, 256]
+    summary_tokens: 16
+    repeats: 1

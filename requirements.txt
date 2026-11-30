@@ -1,0 +1,15 @@
+# Python 3.10. Pinned to the versions used for the reported runs.
+torch==2.11.0
+transformers==5.4.0
+datasets==4.8.4
+accelerate==1.13.0
+huggingface_hub==1.8.0
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3
+matplotlib==3.10.8
+PyYAML==6.0.3
+tqdm==4.67.3
+rouge-score==0.1.2
+pytest==9.2.0
+tabulate==0.10.0

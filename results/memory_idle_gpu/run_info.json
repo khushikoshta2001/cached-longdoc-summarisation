@@ -1,0 +1,14 @@
+{
+  "systems": [
+    "trunc",
+    "cached",
+    "overlap",
+    "fusion",
+    "cached_mn",
+    "docid"
+  ],
+  "smoke": false,
+  "stage": "memory",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "wall_seconds": 44.1
+}

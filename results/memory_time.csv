@@ -1,0 +1,13 @@
+system,input_tokens,n_chunks,peak_mib,sec_per_step,ok,error
+cached,1024,2,1392.4,0.112,True,
+cached,2048,3,1557.6,0.1678,True,
+cached,4096,5,1570.1,0.284,True,
+cached,8192,9,1593.4,0.5212,True,
+cached,16384,17,1782.8,0.9955,True,
+cached,32768,33,2457.9,1.9562,True,
+cached,65536,65,3898.9,3.9036,True,
+naive,1024,2,1577.5,0.0831,True,
+naive,2048,3,1884.2,0.1282,True,
+naive,4096,5,2533.8,0.2221,True,
+naive,8192,9,3956.2,0.4148,True,
+naive,16384,17,,,False,"CUDA out of memory. Tried to allocate 12.00 MiB. GPU 0 has a total capacity of 23.55 GiB of which 14.31 MiB is free. Process 2024556 has 17.35 GiB memory in use. Including non-PyTorch memory, this pro"
